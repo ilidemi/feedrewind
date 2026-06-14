@@ -11,6 +11,15 @@
   This means you keep all your visitors and revenue, and your older posts might even see some new traffic.
 </p>
 <p class="mt-4">
-  If you have any concerns or questions at all, please don't hesitate to <a class="link" href="mailto:contact@feedrewind.com?subject=Blog%20owner%20reaching%20out">reach out</a>.
+  If you have any concerns or questions at all, please don't hesitate to <a id="owner-contact-link" class="link" href="#" data-email="aWxpYS5kZW1pYW5lbmtvQGdtYWlsLmNvbQ==" data-subject="Blog owner reaching out">reach out</a>.
 </p>
+<script>
+  document.getElementById("owner-contact-link").addEventListener("click", function(event) {
+    event.preventDefault()
+
+    const email = atob(event.currentTarget.dataset.email)
+    const subject = encodeURIComponent(event.currentTarget.dataset.subject)
+    window.location.href = `mailto:${email}?subject=${subject}`
+  })
+</script>
 {{end}}
