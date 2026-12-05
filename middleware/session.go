@@ -83,6 +83,7 @@ func mustSetCookie(w http.ResponseWriter, session *sessionData) {
 		Value:    encoded,
 		Path:     "/",
 		HttpOnly: true,
+		Secure:   !config.Cfg.Env.IsDevOrTest(),
 		SameSite: http.SameSiteLaxMode,
 		Expires:  time.Now().UTC().AddDate(1, 0, 0),
 	})

@@ -15,6 +15,7 @@ import (
 	"sync"
 	"time"
 
+	"feedrewind.com/config"
 	"feedrewind.com/crawler"
 	"feedrewind.com/db"
 	"feedrewind.com/db/pgw"
@@ -439,6 +440,7 @@ func Subscriptions_Setup(w http.ResponseWriter, r *http.Request) {
 				Value:   fmt.Sprint(subscriptionId),
 				Path:    "/",
 				Expires: time.Now().AddDate(0, 0, 3),
+				Secure:  !config.Cfg.Env.IsDevOrTest(),
 			})
 		}
 	}
