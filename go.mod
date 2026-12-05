@@ -1,6 +1,6 @@
 module feedrewind.com
 
-go 1.22
+go 1.27.4
 
 require (
 	github.com/antchfx/htmlquery v1.3.0
